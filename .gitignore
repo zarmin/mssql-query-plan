@@ -1,0 +1,6 @@
+# local clone of the upstream library, only its built files are vendored (see vendor/)
+/html-query-plan/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store

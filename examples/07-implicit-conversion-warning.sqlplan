@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4325.4">
+ <BatchSequence>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT [c].[CustomerId],[c].[Name],[c].[Email] FROM [dbo].[Customers] [c] WHERE [c].[AccountCode]=@1" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x0900B0F2A31690E2C387BBB5FA1F94FA95A40000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="false" StatementSubTreeCost="0.589949" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x0EB339AF0CD4E88F" QueryPlanHash="0x134D5F01405B2DE2" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="47" CompileCPU="47" CompileMemory="224">
+      <Warnings>
+       <PlanAffectingConvert ConvertIssue="Cardinality Estimate" Expression="CONVERT_IMPLICIT(int,[c].[AccountCode],0)"/>
+       <PlanAffectingConvert ConvertIssue="Seek Plan" Expression="CONVERT_IMPLICIT(int,[c].[AccountCode],0)=[@1]"/>
+       <PlanAffectingConvert ConvertIssue="Seek Plan" Expression="CONVERT_IMPLICIT(int,[c].[AccountCode],0)=(104242)"/>
+      </Warnings>
+      <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8595160"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.31" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Customers_Country_City]" Table="[Customers]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:01.69" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000004_3B75D760]" Table="[Customers]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.34" ModificationCount="0" SamplingPercent="100" Statistics="[UX_Customers_Email]" Table="[Customers]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="5" CpuTime="5"/>
+      <RelOp NodeId="1" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1" EstimatedRowsRead="50000" EstimateIO="0.529792" EstimateCPU="0.055157" AvgRowSize="185" EstimatedTotalSubtreeCost="0.584949" TableCardinality="50000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="CustomerId"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="Name"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="Email"/>
+       </OutputList>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="5" ActualCPUms="5" ActualScans="1" ActualLogicalReads="716" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="50000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+       </RunTimeInformation>
+       <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+        <DefinedValues>
+         <DefinedValue>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="CustomerId"/>
+         </DefinedValue>
+         <DefinedValue>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="Name"/>
+         </DefinedValue>
+         <DefinedValue>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="Email"/>
+         </DefinedValue>
+        </DefinedValues>
+        <Object Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Index="[PK_Customers]" Alias="[c]" IndexKind="Clustered" Storage="RowStore"/>
+        <Predicate>
+         <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[QpDemo].[dbo].[Customers].[AccountCode] as [c].[AccountCode],0)=(104242)">
+          <Compare CompareOp="EQ">
+           <ScalarOperator>
+            <Convert DataType="int" Style="0" Implicit="1">
+             <ScalarOperator>
+              <Identifier>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Alias="[c]" Column="AccountCode"/>
+              </Identifier>
+             </ScalarOperator>
+            </Convert>
+           </ScalarOperator>
+           <ScalarOperator>
+            <Const ConstValue="(104242)"/>
+           </ScalarOperator>
+          </Compare>
+         </ScalarOperator>
+        </Predicate>
+       </IndexScan>
+      </RelOp>
+      <ParameterList>
+       <ColumnReference Column="@1" ParameterDataType="int" ParameterCompiledValue="(104242)" ParameterRuntimeValue="(104242)"/>
+      </ParameterList>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+ </BatchSequence>
+</ShowPlanXML>

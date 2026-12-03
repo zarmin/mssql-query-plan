@@ -1,0 +1,1002 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4325.4">
+ <BatchSequence>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE CustomerId = @CustomerId)" StatementId="1" StatementCompId="4" StatementType="COND WITH QUERY" StatementSqlHandle="0x090066F455999BA3BF84FCB5A8C4B64B62900000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1173579219" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.00328854" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x58AFB4824725206A" QueryPlanHash="0x6543A371067DAE0A" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="1" CompileCPU="1" CompileMemory="304">
+      <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8590160"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.28" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Customers]" Table="[Customers]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="0" CpuTime="0"/>
+      <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00328854" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList>
+        <ColumnReference Column="Expr1003"/>
+       </OutputList>
+       <ComputeScalar>
+        <DefinedValues>
+         <DefinedValue>
+          <ColumnReference Column="Expr1003"/>
+          <ScalarOperator ScalarString="CASE WHEN [Expr1004] IS NULL THEN (1) ELSE (0) END">
+           <IF>
+            <Condition>
+             <ScalarOperator>
+              <Compare CompareOp="IS">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Column="Expr1004"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Const ConstValue="NULL"/>
+               </ScalarOperator>
+              </Compare>
+             </ScalarOperator>
+            </Condition>
+            <Then>
+             <ScalarOperator>
+              <Const ConstValue="(1)"/>
+             </ScalarOperator>
+            </Then>
+            <Else>
+             <ScalarOperator>
+              <Const ConstValue="(0)"/>
+             </ScalarOperator>
+            </Else>
+           </IF>
+          </ScalarOperator>
+         </DefinedValue>
+        </DefinedValues>
+        <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="0.00328844" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Column="Expr1004"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <NestedLoops Optimized="0">
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Column="Expr1004"/>
+           </DefinedValue>
+          </DefinedValues>
+          <ProbeColumn>
+           <ColumnReference Column="Expr1004"/>
+          </ProbeColumn>
+          <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList/>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <ConstantScan/>
+          </RelOp>
+          <RelOp NodeId="3" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="9" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="50000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList/>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="3" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+            <DefinedValues/>
+            <Object Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Index="[PK_Customers]" IndexKind="Clustered" Storage="RowStore"/>
+            <SeekPredicates>
+             <SeekPredicateNew>
+              <SeekKeys>
+               <Prefix ScanType="EQ">
+                <RangeColumns>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Customers]" Column="CustomerId"/>
+                </RangeColumns>
+                <RangeExpressions>
+                 <ScalarOperator ScalarString="[@CustomerId]">
+                  <Identifier>
+                   <ColumnReference Column="@CustomerId"/>
+                  </Identifier>
+                 </ScalarOperator>
+                </RangeExpressions>
+               </Prefix>
+              </SeekKeys>
+             </SeekPredicateNew>
+            </SeekPredicates>
+           </IndexScan>
+          </RelOp>
+         </NestedLoops>
+        </RelOp>
+       </ComputeScalar>
+      </RelOp>
+      <ParameterList>
+       <ColumnReference Column="@CustomerId" ParameterDataType="int" ParameterCompiledValue="(17)" ParameterRuntimeValue="(17)"/>
+      </ParameterList>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT o.OrderId, o.OrderDate, o.Status, o.TotalAmount&#10;    INTO #orders&#10;    FROM dbo.Orders AS o&#10;    WHERE o.CustomerId = @CustomerId AND o.OrderDate &gt;= @From" StatementId="2" StatementCompId="8" StatementType="SELECT INTO" StatementSqlHandle="0x0900347116A6350AA263670DB81D3D7C180D0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1173579219" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="1.1707" StatementEstRows="356.946" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0xBD55D0313059A26F" QueryPlanHash="0xEC6DCFDF03333F9E" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" CachedPlanSize="72" CompileTime="1" CompileCPU="1" CompileMemory="384">
+      <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8590160"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.50" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_3D5E1FD2]" Table="[Orders]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.91" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Orders_OrderDate]" Table="[Orders]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:14.81" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Orders_CustomerId]" Table="[Orders]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="2" CpuTime="2"/>
+      <RelOp NodeId="0" PhysicalOp="Table Insert" LogicalOp="Insert" EstimateRows="356.946" EstimateIO="0.013842" EstimateCPU="0.000356946" AvgRowSize="9" EstimatedTotalSubtreeCost="1.1707" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList/>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+       </RunTimeInformation>
+       <Update DMLRequestSort="0">
+        <Object Table="[#orders]" Storage="RowStore"/>
+        <SetPredicate>
+         <ScalarOperator ScalarString="[#orders].[OrderId] = [QpDemo].[dbo].[Orders].[OrderId] as [o].[OrderId],[#orders].[OrderDate] = [QpDemo].[dbo].[Orders].[OrderDate] as [o].[OrderDate],[#orders].[Status] = [QpDemo].[dbo].[Orders].[Status] as [o].[Status],[#orders].[TotalAmount] = [QpDemo].[dbo].[Orders].[TotalAmount] as [o].[TotalAmount]">
+          <ScalarExpressionList>
+           <ScalarOperator>
+            <MultipleAssign>
+             <Assign>
+              <ColumnReference Table="[#orders]" Column="OrderId"/>
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+               </Identifier>
+              </ScalarOperator>
+             </Assign>
+             <Assign>
+              <ColumnReference Table="[#orders]" Column="OrderDate"/>
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderDate"/>
+               </Identifier>
+              </ScalarOperator>
+             </Assign>
+             <Assign>
+              <ColumnReference Table="[#orders]" Column="Status"/>
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="Status"/>
+               </Identifier>
+              </ScalarOperator>
+             </Assign>
+             <Assign>
+              <ColumnReference Table="[#orders]" Column="TotalAmount"/>
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="TotalAmount"/>
+               </Identifier>
+              </ScalarOperator>
+             </Assign>
+            </MultipleAssign>
+           </ScalarOperator>
+          </ScalarExpressionList>
+         </ScalarOperator>
+        </SetPredicate>
+        <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="356.946" EstimateIO="0" EstimateCPU="0.00163542" AvgRowSize="36" EstimatedTotalSubtreeCost="1.15631" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderDate"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="Status"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="TotalAmount"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <NestedLoops Optimized="0" WithUnorderedPrefetch="1">
+          <OuterReferences>
+           <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+           <ColumnReference Column="Expr1005"/>
+          </OuterReferences>
+          <RelOp NodeId="3" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="391.25" EstimatedRowsRead="391.25" EstimateIO="0.003125" EstimateCPU="0.000587375" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00371238" TableCardinality="300000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+           </OutputList>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="418" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="3" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="418" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+            <DefinedValues>
+             <DefinedValue>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+             </DefinedValue>
+            </DefinedValues>
+            <Object Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Index="[IX_Orders_CustomerId]" Alias="[o]" IndexKind="NonClustered" Storage="RowStore"/>
+            <SeekPredicates>
+             <SeekPredicateNew>
+              <SeekKeys>
+               <Prefix ScanType="EQ">
+                <RangeColumns>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="CustomerId"/>
+                </RangeColumns>
+                <RangeExpressions>
+                 <ScalarOperator ScalarString="[@CustomerId]">
+                  <Identifier>
+                   <ColumnReference Column="@CustomerId"/>
+                  </Identifier>
+                 </ScalarOperator>
+                </RangeExpressions>
+               </Prefix>
+              </SeekKeys>
+             </SeekPredicateNew>
+            </SeekPredicates>
+           </IndexScan>
+          </RelOp>
+          <RelOp NodeId="5" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="0.912322" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="32" EstimatedTotalSubtreeCost="1.15097" TableCardinality="300000" Parallel="0" EstimateRebinds="390.25" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderDate"/>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="Status"/>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="TotalAmount"/>
+           </OutputList>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="1184" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="418" ActualEndOfScans="75" ActualExecutions="418" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <IndexScan Lookup="1" Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+            <DefinedValues>
+             <DefinedValue>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderDate"/>
+             </DefinedValue>
+             <DefinedValue>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="Status"/>
+             </DefinedValue>
+             <DefinedValue>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="TotalAmount"/>
+             </DefinedValue>
+            </DefinedValues>
+            <Object Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Index="[PK_Orders]" Alias="[o]" TableReferenceId="-1" IndexKind="Clustered" Storage="RowStore"/>
+            <SeekPredicates>
+             <SeekPredicateNew>
+              <SeekKeys>
+               <Prefix ScanType="EQ">
+                <RangeColumns>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+                </RangeColumns>
+                <RangeExpressions>
+                 <ScalarOperator ScalarString="[QpDemo].[dbo].[Orders].[OrderId] as [o].[OrderId]">
+                  <Identifier>
+                   <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderId"/>
+                  </Identifier>
+                 </ScalarOperator>
+                </RangeExpressions>
+               </Prefix>
+              </SeekKeys>
+             </SeekPredicateNew>
+            </SeekPredicates>
+            <Predicate>
+             <ScalarOperator ScalarString="[QpDemo].[dbo].[Orders].[OrderDate] as [o].[OrderDate]&gt;=CONVERT_IMPLICIT(datetime2(0),[@From],0)">
+              <Compare CompareOp="GE">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Orders]" Alias="[o]" Column="OrderDate"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Column="ConstExpr1004">
+                  <ScalarOperator>
+                   <Convert DataType="datetime2" Scale="0" Style="0" Implicit="1">
+                    <ScalarOperator>
+                     <Identifier>
+                      <ColumnReference Column="@From"/>
+                     </Identifier>
+                    </ScalarOperator>
+                   </Convert>
+                  </ScalarOperator>
+                 </ColumnReference>
+                </Identifier>
+               </ScalarOperator>
+              </Compare>
+             </ScalarOperator>
+            </Predicate>
+           </IndexScan>
+          </RelOp>
+         </NestedLoops>
+        </RelOp>
+       </Update>
+      </RelOp>
+      <ParameterList>
+       <ColumnReference Column="@From" ParameterDataType="date" ParameterCompiledValue="'2023-01-01'" ParameterRuntimeValue="'2023-01-01'"/>
+       <ColumnReference Column="@CustomerId" ParameterDataType="int" ParameterCompiledValue="(17)" ParameterRuntimeValue="(17)"/>
+      </ParameterList>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="insert [#orders_____________________________________________________________________________________________________________000000000002] select * from [#orders_____________________________________________________________________________________________________________000000000002]" StatementId="3" StatementCompId="11" StatementType="INSERT" RetrievedFromCache="false" StatementSubTreeCost="0.0340387" StatementEstRows="343" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x8025E5B31C5E9038" QueryPlanHash="0xB5D751819D48B446" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" MemoryGrant="1024" CachedPlanSize="24" CompileTime="1" CompileCPU="1" CompileMemory="128">
+      <Warnings>
+       <MemoryGrantWarning GrantWarningKind="Excessive Grant" RequestedMemory="1024" GrantedMemory="1024" MaxUsedMemory="32"/>
+      </Warnings>
+      <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="576" RequiredMemory="512" DesiredMemory="576" RequestedMemory="1024" GrantWaitTime="0" MaxQueryMemory="2060832" GrantedMemory="1024" MaxUsedMemory="32"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8590160"/>
+      <QueryTimeStats ElapsedTime="1" CpuTime="1"/>
+      <RelOp NodeId="0" PhysicalOp="Index Insert" LogicalOp="Insert" EstimateRows="343" EstimateIO="0.0134279" EstimateCPU="0.000343" AvgRowSize="9" EstimatedTotalSubtreeCost="0.0340387" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList/>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+       </RunTimeInformation>
+       <CreateIndex>
+        <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders_____________________________________________________________________________________________________________000000000002]" Index="[IX_orders]" Storage="RowStore"/>
+        <RelOp NodeId="1" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="343" EstimateIO="0.0112613" EstimateCPU="0.00460651" AvgRowSize="36" EstimatedTotalSubtreeCost="0.0202678" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Column="RowRefSrc1006"/>
+         </OutputList>
+         <MemoryFractions Input="1" Output="1"/>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="832" OutputMemoryGrant="1024" UsedMemoryGrant="32" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <Sort Distinct="0">
+          <OrderBy>
+           <OrderByColumn Ascending="1">
+            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="OrderId"/>
+           </OrderByColumn>
+          </OrderBy>
+          <RelOp NodeId="2" PhysicalOp="Table Scan" LogicalOp="Table Scan" EstimateRows="343" EstimatedRowsRead="343" EstimateIO="0.00386574" EstimateCPU="0.0005343" AvgRowSize="36" EstimatedTotalSubtreeCost="0.00440004" TableCardinality="343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList>
+            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="OrderId"/>
+            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="OrderDate"/>
+            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="Status"/>
+            <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="TotalAmount"/>
+           </OutputList>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="2" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="343" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <TableScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+            <DefinedValues>
+             <DefinedValue>
+              <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="OrderId"/>
+             </DefinedValue>
+             <DefinedValue>
+              <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="OrderDate"/>
+             </DefinedValue>
+             <DefinedValue>
+              <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="Status"/>
+             </DefinedValue>
+             <DefinedValue>
+              <ColumnReference Table="[#orders_____________________________________________________________________________________________________________000000000002]" Column="TotalAmount"/>
+             </DefinedValue>
+            </DefinedValues>
+            <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders_____________________________________________________________________________________________________________000000000002]" Storage="RowStore"/>
+           </TableScan>
+          </RelOp>
+         </Sort>
+        </RelOp>
+       </CreateIndex>
+      </RelOp>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT cat.Name AS Category, SUM(ol.Quantity) AS Units,&#10;           SUM(ol.Quantity * ol.UnitPrice * (1 - ol.Discount)) AS Revenue&#10;    FROM #orders AS o&#10;    JOIN dbo.OrderLines AS ol ON ol.OrderId = o.OrderId&#10;    JOIN dbo.Products AS p ON p.ProductId = ol.ProductId&#10;    JOIN dbo.Categories AS cat ON cat.CategoryId = p.CategoryId&#10;    GROUP BY cat.Name&#10;    ORDER BY Revenue DESC" StatementId="4" StatementCompId="10" StatementType="SELECT" StatementSqlHandle="0x09003ACFBD787D61CFC4D6509C7912C950BE0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1173579219" BatchSqlHandle="0x03000500D365F345F793960015B5000001000000000000000000000000000000000000000000000000000000" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="1.18689" StatementEstRows="119.968" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x07F5063211200F4A" QueryPlanHash="0x8E07BC2860AE1EC6" StatementOptmEarlyAbortReason="TimeOut" CardinalityEstimationModelVersion="160" BatchModeOnRowStoreUsed="true">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" MemoryGrant="135856" CachedPlanSize="104" CompileTime="7" CompileCPU="7" CompileMemory="1048">
+      <Warnings>
+       <MemoryGrantWarning GrantWarningKind="Excessive Grant" RequestedMemory="135856" GrantedMemory="135856" MaxUsedMemory="2720"/>
+      </Warnings>
+      <MemoryGrantInfo SerialRequiredMemory="2352" SerialDesiredMemory="135856" RequiredMemory="2352" DesiredMemory="135856" RequestedMemory="135856" GrantWaitTime="0" MaxQueryMemory="2060832" GrantedMemory="135856" MaxUsedMemory="2720" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8590160"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.13" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Products_CategoryId]" Table="[Products]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.13" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Products]" Table="[Products]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:00.05" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Categories]" Table="[Categories]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:04.18" ModificationCount="0" SamplingPercent="100" Statistics="[IX_orders]" Table="[#orders_____________________________________________________________________________________________________________000000000002]" Schema="[dbo]" Database="[tempdb]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:15.80" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:15.52" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.12" ModificationCount="0" SamplingPercent="100" Statistics="[IX_OrderLines_OrderId]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:01.45" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_37A5467C]" Table="[Categories]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="5" CpuTime="5"/>
+      <RelOp NodeId="0" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="119.968" EstimateIO="0.00375375" EstimateCPU="0.000746329" AvgRowSize="50" EstimatedTotalSubtreeCost="1.18689" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+       <OutputList>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+        <ColumnReference Column="Expr1005"/>
+        <ColumnReference Column="Expr1006"/>
+       </OutputList>
+       <MemoryFractions Input="0.498622" Output="0.498622"/>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="120" Batches="1" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+       </RunTimeInformation>
+       <Sort Distinct="0">
+        <OrderBy>
+         <OrderByColumn Ascending="0">
+          <ColumnReference Column="Expr1006"/>
+         </OrderByColumn>
+        </OrderBy>
+        <RelOp NodeId="1" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="119.968" EstimateIO="0" EstimateCPU="0.000780285" AvgRowSize="50" EstimatedTotalSubtreeCost="1.18231" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+          <ColumnReference Column="Expr1005"/>
+          <ColumnReference Column="Expr1006"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="120" Batches="1" ActualElapsedms="4" ActualCPUms="4" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <StreamAggregate>
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Column="Expr1005"/>
+            <ScalarOperator ScalarString="SUM([QpDemo].[dbo].[OrderLines].[Quantity] as [ol].[Quantity])">
+             <Aggregate Distinct="0" AggType="SUM">
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+               </Identifier>
+              </ScalarOperator>
+             </Aggregate>
+            </ScalarOperator>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Column="Expr1006"/>
+            <ScalarOperator ScalarString="SUM([Expr1007])">
+             <Aggregate Distinct="0" AggType="SUM">
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Column="Expr1007"/>
+               </Identifier>
+              </ScalarOperator>
+             </Aggregate>
+            </ScalarOperator>
+           </DefinedValue>
+          </DefinedValues>
+          <GroupBy>
+           <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+          </GroupBy>
+          <RelOp NodeId="2" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="1200.5" EstimateIO="0.00375375" EstimateCPU="0.00967879" AvgRowSize="46" EstimatedTotalSubtreeCost="1.18153" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+           <OutputList>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+            <ColumnReference Column="Expr1007"/>
+           </OutputList>
+           <MemoryFractions Input="0.501378" Output="0.501378"/>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="2" ActualElapsedms="1" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+           </RunTimeInformation>
+           <Sort Distinct="0">
+            <OrderBy>
+             <OrderByColumn Ascending="1">
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+             </OrderByColumn>
+            </OrderBy>
+            <RelOp NodeId="3" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="1200.5" EstimateIO="0" EstimateCPU="0.0151169" AvgRowSize="46" EstimatedTotalSubtreeCost="1.1681" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+             <OutputList>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+              <ColumnReference Column="Expr1007"/>
+             </OutputList>
+             <MemoryFractions Input="0.00275647" Output="0.00275647"/>
+             <RunTimeInformation>
+              <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="3" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+             </RunTimeInformation>
+             <Hash>
+              <DefinedValues/>
+              <HashKeysBuild>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="CategoryId"/>
+              </HashKeysBuild>
+              <HashKeysProbe>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="CategoryId"/>
+              </HashKeysProbe>
+              <RelOp NodeId="4" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="160" EstimatedRowsRead="160" EstimateIO="0.003125" EstimateCPU="0.000333" AvgRowSize="33" EstimatedTotalSubtreeCost="0.003458" TableCardinality="160" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+               <OutputList>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="CategoryId"/>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+               </OutputList>
+               <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="160" Batches="1" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="3" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="160" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+               </RunTimeInformation>
+               <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                <DefinedValues>
+                 <DefinedValue>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="CategoryId"/>
+                 </DefinedValue>
+                 <DefinedValue>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Alias="[cat]" Column="Name"/>
+                 </DefinedValue>
+                </DefinedValues>
+                <Object Database="[QpDemo]" Schema="[dbo]" Table="[Categories]" Index="[PK_Categories]" Alias="[cat]" IndexKind="Clustered" Storage="RowStore"/>
+               </IndexScan>
+              </RelOp>
+              <RelOp NodeId="5" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="1200.5" EstimateIO="0" EstimateCPU="0.0209062" AvgRowSize="28" EstimatedTotalSubtreeCost="1.14952" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+               <OutputList>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="CategoryId"/>
+                <ColumnReference Column="Expr1007"/>
+               </OutputList>
+               <MemoryFractions Input="0.00227709" Output="0.00227709"/>
+               <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="3" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+               </RunTimeInformation>
+               <Hash BitmapCreator="1">
+                <DefinedValues>
+                 <DefinedValue>
+                  <ColumnReference Column="Opt_Bitmap1009"/>
+                 </DefinedValue>
+                </DefinedValues>
+                <HashKeysBuild>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                </HashKeysBuild>
+                <HashKeysProbe>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+                </HashKeysProbe>
+                <RelOp NodeId="6" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1200.5" EstimateIO="0" EstimateCPU="0.00012005" AvgRowSize="28" EstimatedTotalSubtreeCost="1.09541" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                 <OutputList>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                  <ColumnReference Column="Expr1007"/>
+                 </OutputList>
+                 <RunTimeInformation>
+                  <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="2" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row"/>
+                 </RunTimeInformation>
+                 <ComputeScalar>
+                  <DefinedValues>
+                   <DefinedValue>
+                    <ColumnReference Column="Expr1007"/>
+                    <ScalarOperator ScalarString="CONVERT_IMPLICIT(decimal(10,0),[QpDemo].[dbo].[OrderLines].[Quantity] as [ol].[Quantity],0)*[QpDemo].[dbo].[OrderLines].[UnitPrice] as [ol].[UnitPrice]*((1.)-[QpDemo].[dbo].[OrderLines].[Discount] as [ol].[Discount])">
+                     <Arithmetic Operation="MULT">
+                      <ScalarOperator>
+                       <Arithmetic Operation="MULT">
+                        <ScalarOperator>
+                         <Convert DataType="decimal" Precision="10" Scale="0" Style="0" Implicit="1">
+                          <ScalarOperator>
+                           <Identifier>
+                            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                           </Identifier>
+                          </ScalarOperator>
+                         </Convert>
+                        </ScalarOperator>
+                        <ScalarOperator>
+                         <Identifier>
+                          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+                         </Identifier>
+                        </ScalarOperator>
+                       </Arithmetic>
+                      </ScalarOperator>
+                      <ScalarOperator>
+                       <Arithmetic Operation="SUB">
+                        <ScalarOperator>
+                         <Const ConstValue="(1.)"/>
+                        </ScalarOperator>
+                        <ScalarOperator>
+                         <Identifier>
+                          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Discount"/>
+                         </Identifier>
+                        </ScalarOperator>
+                       </Arithmetic>
+                      </ScalarOperator>
+                     </Arithmetic>
+                    </ScalarOperator>
+                   </DefinedValue>
+                  </DefinedValues>
+                  <RelOp NodeId="7" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1200.5" EstimateIO="0" EstimateCPU="0.0050181" AvgRowSize="29" EstimatedTotalSubtreeCost="1.09529" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                   <OutputList>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Discount"/>
+                   </OutputList>
+                   <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+                   </RunTimeInformation>
+                   <NestedLoops Optimized="0" WithUnorderedPrefetch="1">
+                    <OuterReferences>
+                     <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                     <ColumnReference Column="Expr1016"/>
+                    </OuterReferences>
+                    <RelOp NodeId="9" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="343" EstimatedRowsRead="343" EstimateIO="0.00386574" EstimateCPU="0.0005343" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00440004" TableCardinality="343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                     <OutputList>
+                      <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                     </OutputList>
+                     <RunTimeInformation>
+                      <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="4" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="343" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+                     </RunTimeInformation>
+                     <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                      <DefinedValues>
+                       <DefinedValue>
+                        <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                       </DefinedValue>
+                      </DefinedValues>
+                      <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders]" Index="[IX_orders]" Alias="[o]" Storage="RowStore"/>
+                     </IndexScan>
+                    </RelOp>
+                    <RelOp NodeId="10" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="3.50001" EstimatedRowsRead="3.50001" EstimateIO="0.003125" EstimateCPU="0.00016085" AvgRowSize="29" EstimatedTotalSubtreeCost="1.08587" TableCardinality="1.05e+06" Parallel="0" EstimateRebinds="342" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                     <OutputList>
+                      <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                      <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                      <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+                      <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Discount"/>
+                     </OutputList>
+                     <RunTimeInformation>
+                      <RunTimeCountersPerThread Thread="0" ActualRows="1186" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="343" ActualLogicalReads="1039" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1186" ActualEndOfScans="343" ActualExecutions="343" ActualExecutionMode="Row"/>
+                     </RunTimeInformation>
+                     <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                      <DefinedValues>
+                       <DefinedValue>
+                        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                       </DefinedValue>
+                       <DefinedValue>
+                        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                       </DefinedValue>
+                       <DefinedValue>
+                        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+                       </DefinedValue>
+                       <DefinedValue>
+                        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Discount"/>
+                       </DefinedValue>
+                      </DefinedValues>
+                      <Object Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Index="[IX_OrderLines_OrderId]" Alias="[ol]" IndexKind="NonClustered" Storage="RowStore"/>
+                      <SeekPredicates>
+                       <SeekPredicateNew>
+                        <SeekKeys>
+                         <Prefix ScanType="EQ">
+                          <RangeColumns>
+                           <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+                          </RangeColumns>
+                          <RangeExpressions>
+                           <ScalarOperator ScalarString="#orders.[OrderId] as [o].[OrderId]">
+                            <Identifier>
+                             <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                            </Identifier>
+                           </ScalarOperator>
+                          </RangeExpressions>
+                         </Prefix>
+                        </SeekKeys>
+                       </SeekPredicateNew>
+                      </SeekPredicates>
+                     </IndexScan>
+                    </RelOp>
+                   </NestedLoops>
+                  </RelOp>
+                 </ComputeScalar>
+                </RelOp>
+                <RelOp NodeId="12" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="500" EstimatedRowsRead="5000" EstimateIO="0.0268287" EstimateCPU="0.005652" AvgRowSize="15" EstimatedTotalSubtreeCost="0.0324807" TableCardinality="5000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                 <OutputList>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+                  <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="CategoryId"/>
+                 </OutputList>
+                 <RunTimeInformation>
+                  <RunTimeCountersPerThread Thread="0" ActualRows="975" Batches="2" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="35" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="5000" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+                 </RunTimeInformation>
+                 <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                  <DefinedValues>
+                   <DefinedValue>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+                   </DefinedValue>
+                   <DefinedValue>
+                    <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="CategoryId"/>
+                   </DefinedValue>
+                  </DefinedValues>
+                  <Object Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Index="[IX_Products_CategoryId]" Alias="[p]" IndexKind="NonClustered" Storage="RowStore"/>
+                  <Predicate>
+                   <ScalarOperator ScalarString="PROBE([Opt_Bitmap1009],[QpDemo].[dbo].[Products].[ProductId] as [p].[ProductId])">
+                    <Intrinsic FunctionName="PROBE">
+                     <ScalarOperator>
+                      <Identifier>
+                       <ColumnReference Column="Opt_Bitmap1009"/>
+                      </Identifier>
+                     </ScalarOperator>
+                     <ScalarOperator>
+                      <Identifier>
+                       <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+                      </Identifier>
+                     </ScalarOperator>
+                    </Intrinsic>
+                   </ScalarOperator>
+                  </Predicate>
+                 </IndexScan>
+                </RelOp>
+               </Hash>
+              </RelOp>
+             </Hash>
+            </RelOp>
+           </Sort>
+          </RelOp>
+         </StreamAggregate>
+        </RelOp>
+       </Sort>
+      </RelOp>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT o.Status, COUNT(*) AS Orders, SUM(o.TotalAmount) AS Amount,&#10;           SUM(pay.Amount) AS Paid&#10;    FROM #orders AS o&#10;    LEFT JOIN dbo.Payments AS pay ON pay.OrderId = o.OrderId&#10;    GROUP BY o.Status" StatementId="5" StatementCompId="11" StatementType="SELECT" StatementSqlHandle="0x09008B4E5FF6E4580EB158D411D95E7DBC2B0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1173579219" BatchSqlHandle="0x03000500D365F345F793960015B5000001000000000000000000000000000000000000000000000000000000" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="1.91343" StatementEstRows="5" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x382E9D07FD02FD91" QueryPlanHash="0x63AB9A617D535BCB" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="1" MemoryGrant="1024" CachedPlanSize="48" CompileTime="7" CompileCPU="7" CompileMemory="440">
+      <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="576" RequiredMemory="512" DesiredMemory="576" RequestedMemory="1024" GrantWaitTime="0" MaxQueryMemory="2060832" GrantedMemory="1024" MaxUsedMemory="32" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="4" MaxCompileMemory="8590160"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:04.18" ModificationCount="0" SamplingPercent="100" Statistics="[IX_orders]" Table="[#orders_____________________________________________________________________________________________________________000000000002]" Schema="[dbo]" Database="[tempdb]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.21" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Payments_OrderId]" Table="[Payments]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:04.20" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_A8959F69]" Table="[#orders_____________________________________________________________________________________________________________000000000002]" Schema="[dbo]" Database="[tempdb]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="2" CpuTime="2"/>
+      <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="5" EstimateIO="0" EstimateCPU="0" AvgRowSize="56" EstimatedTotalSubtreeCost="1.91343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList>
+        <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+        <ColumnReference Column="Expr1004"/>
+        <ColumnReference Column="Expr1005"/>
+        <ColumnReference Column="Expr1006"/>
+       </OutputList>
+       <ComputeScalar>
+        <DefinedValues>
+         <DefinedValue>
+          <ColumnReference Column="Expr1004"/>
+          <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1016],0)">
+           <Convert DataType="int" Style="0" Implicit="1">
+            <ScalarOperator>
+             <Identifier>
+              <ColumnReference Column="Expr1016"/>
+             </Identifier>
+            </ScalarOperator>
+           </Convert>
+          </ScalarOperator>
+         </DefinedValue>
+         <DefinedValue>
+          <ColumnReference Column="Expr1006"/>
+          <ScalarOperator ScalarString="CASE WHEN [Expr1017]=(0) THEN NULL ELSE [Expr1018] END">
+           <IF>
+            <Condition>
+             <ScalarOperator>
+              <Compare CompareOp="EQ">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Column="Expr1017"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Const ConstValue="(0)"/>
+               </ScalarOperator>
+              </Compare>
+             </ScalarOperator>
+            </Condition>
+            <Then>
+             <ScalarOperator>
+              <Const ConstValue="NULL"/>
+             </ScalarOperator>
+            </Then>
+            <Else>
+             <ScalarOperator>
+              <Identifier>
+               <ColumnReference Column="Expr1018"/>
+              </Identifier>
+             </ScalarOperator>
+            </Else>
+           </IF>
+          </ScalarOperator>
+         </DefinedValue>
+        </DefinedValues>
+        <RelOp NodeId="1" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="5" EstimateIO="0" EstimateCPU="0.0002083" AvgRowSize="56" EstimatedTotalSubtreeCost="1.91343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+          <ColumnReference Column="Expr1005"/>
+          <ColumnReference Column="Expr1016"/>
+          <ColumnReference Column="Expr1017"/>
+          <ColumnReference Column="Expr1018"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="5" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <StreamAggregate>
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Column="Expr1016"/>
+            <ScalarOperator ScalarString="Count(*)">
+             <Aggregate AggType="countstar" Distinct="0"/>
+            </ScalarOperator>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Column="Expr1005"/>
+            <ScalarOperator ScalarString="SUM(#orders.[TotalAmount] as [o].[TotalAmount])">
+             <Aggregate Distinct="0" AggType="SUM">
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+               </Identifier>
+              </ScalarOperator>
+             </Aggregate>
+            </ScalarOperator>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Column="Expr1017"/>
+            <ScalarOperator ScalarString="COUNT_BIG([QpDemo].[dbo].[Payments].[Amount] as [pay].[Amount])">
+             <Aggregate Distinct="0" AggType="COUNT_BIG">
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="Amount"/>
+               </Identifier>
+              </ScalarOperator>
+             </Aggregate>
+            </ScalarOperator>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Column="Expr1018"/>
+            <ScalarOperator ScalarString="SUM([QpDemo].[dbo].[Payments].[Amount] as [pay].[Amount])">
+             <Aggregate Distinct="0" AggType="SUM">
+              <ScalarOperator>
+               <Identifier>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="Amount"/>
+               </Identifier>
+              </ScalarOperator>
+             </Aggregate>
+            </ScalarOperator>
+           </DefinedValue>
+          </DefinedValues>
+          <GroupBy>
+           <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+          </GroupBy>
+          <RelOp NodeId="2" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="343" EstimateIO="0" EstimateCPU="0.00143374" AvgRowSize="36" EstimatedTotalSubtreeCost="1.91323" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+           <OutputList>
+            <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+            <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="Amount"/>
+           </OutputList>
+           <RunTimeInformation>
+            <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="2" ActualCPUms="2" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+           </RunTimeInformation>
+           <NestedLoops Optimized="0">
+            <PassThru>
+             <ScalarOperator ScalarString="[IsBaseRow1003] IS NULL">
+              <Compare CompareOp="IS">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Column="IsBaseRow1003"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Const ConstValue="NULL"/>
+               </ScalarOperator>
+              </Compare>
+             </ScalarOperator>
+            </PassThru>
+            <OuterReferences>
+             <ColumnReference Column="Bmk1002"/>
+            </OuterReferences>
+            <RelOp NodeId="3" PhysicalOp="Nested Loops" LogicalOp="Left Outer Join" EstimateRows="343" EstimateIO="0" EstimateCPU="0.00143374" AvgRowSize="36" EstimatedTotalSubtreeCost="0.903641" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+             <OutputList>
+              <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+              <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+              <ColumnReference Column="Bmk1002"/>
+              <ColumnReference Column="IsBaseRow1003"/>
+             </OutputList>
+             <RunTimeInformation>
+              <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+             </RunTimeInformation>
+             <NestedLoops Optimized="0" WithOrderedPrefetch="1">
+              <OuterReferences>
+               <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+               <ColumnReference Column="Expr1015"/>
+              </OuterReferences>
+              <RelOp NodeId="5" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="343" EstimateIO="0.0112613" EstimateCPU="0.00460651" AvgRowSize="31" EstimatedTotalSubtreeCost="0.0202678" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+               <OutputList>
+                <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+                <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+               </OutputList>
+               <MemoryFractions Input="1" Output="1"/>
+               <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1024" OutputMemoryGrant="640" UsedMemoryGrant="32" ActualExecutionMode="Row"/>
+               </RunTimeInformation>
+               <Sort Distinct="0">
+                <OrderBy>
+                 <OrderByColumn Ascending="1">
+                  <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+                 </OrderByColumn>
+                </OrderBy>
+                <RelOp NodeId="6" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="343" EstimatedRowsRead="343" EstimateIO="0.00386574" EstimateCPU="0.0005343" AvgRowSize="31" EstimatedTotalSubtreeCost="0.00440004" TableCardinality="343" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                 <OutputList>
+                  <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                  <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+                  <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+                 </OutputList>
+                 <RunTimeInformation>
+                  <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="4" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="343" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+                 </RunTimeInformation>
+                 <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                  <DefinedValues>
+                   <DefinedValue>
+                    <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                   </DefinedValue>
+                   <DefinedValue>
+                    <ColumnReference Table="#orders" Alias="[o]" Column="Status"/>
+                   </DefinedValue>
+                   <DefinedValue>
+                    <ColumnReference Table="#orders" Alias="[o]" Column="TotalAmount"/>
+                   </DefinedValue>
+                  </DefinedValues>
+                  <Object Database="[tempdb]" Schema="[dbo]" Table="[#orders]" Index="[IX_orders]" Alias="[o]" Storage="RowStore"/>
+                 </IndexScan>
+                </RelOp>
+               </Sort>
+              </RelOp>
+              <RelOp NodeId="7" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="16" EstimatedTotalSubtreeCost="0.881939" TableCardinality="284938" Parallel="0" EstimateRebinds="342" EstimateRewinds="0" EstimatedExecutionMode="Row">
+               <OutputList>
+                <ColumnReference Column="Bmk1002"/>
+                <ColumnReference Column="IsBaseRow1003"/>
+               </OutputList>
+               <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="328" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="343" ActualLogicalReads="1029" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="328" ActualEndOfScans="343" ActualExecutions="343" ActualExecutionMode="Row"/>
+               </RunTimeInformation>
+               <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                <DefinedValues>
+                 <DefinedValue>
+                  <ColumnReference Column="Bmk1002"/>
+                 </DefinedValue>
+                 <DefinedValue>
+                  <ColumnReference Column="IsBaseRow1003"/>
+                 </DefinedValue>
+                </DefinedValues>
+                <Object Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Index="[IX_Payments_OrderId]" Alias="[pay]" IndexKind="NonClustered" Storage="RowStore"/>
+                <SeekPredicates>
+                 <SeekPredicateNew>
+                  <SeekKeys>
+                   <Prefix ScanType="EQ">
+                    <RangeColumns>
+                     <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="OrderId"/>
+                    </RangeColumns>
+                    <RangeExpressions>
+                     <ScalarOperator ScalarString="#orders.[OrderId] as [o].[OrderId]">
+                      <Identifier>
+                       <ColumnReference Table="#orders" Alias="[o]" Column="OrderId"/>
+                      </Identifier>
+                     </ScalarOperator>
+                    </RangeExpressions>
+                   </Prefix>
+                  </SeekKeys>
+                 </SeekPredicateNew>
+                </SeekPredicates>
+               </IndexScan>
+              </RelOp>
+             </NestedLoops>
+            </RelOp>
+            <RelOp NodeId="9" PhysicalOp="RID Lookup" LogicalOp="RID Lookup" EstimateRows="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="16" EstimatedTotalSubtreeCost="1.00805" TableCardinality="284938" Parallel="0" EstimateRebinds="342" EstimateRewinds="0" EstimatedExecutionMode="Row">
+             <OutputList>
+              <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="Amount"/>
+             </OutputList>
+             <RunTimeInformation>
+              <RunTimeCountersPerThread Thread="0" ActualRows="328" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="328" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="328" ActualEndOfScans="0" ActualExecutions="328" ActualExecutionMode="Row"/>
+             </RunTimeInformation>
+             <IndexScan Lookup="1" Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+              <DefinedValues>
+               <DefinedValue>
+                <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" Column="Amount"/>
+               </DefinedValue>
+              </DefinedValues>
+              <Object Database="[QpDemo]" Schema="[dbo]" Table="[Payments]" Alias="[pay]" TableReferenceId="-1" IndexKind="Heap" Storage="RowStore"/>
+              <SeekPredicates>
+               <SeekPredicateNew>
+                <SeekKeys>
+                 <Prefix ScanType="EQ">
+                  <RangeColumns>
+                   <ColumnReference Column="Bmk1002"/>
+                  </RangeColumns>
+                  <RangeExpressions>
+                   <ScalarOperator ScalarString="[Bmk1002]">
+                    <Identifier>
+                     <ColumnReference Column="Bmk1002"/>
+                    </Identifier>
+                   </ScalarOperator>
+                  </RangeExpressions>
+                 </Prefix>
+                </SeekKeys>
+               </SeekPredicateNew>
+              </SeekPredicates>
+             </IndexScan>
+            </RelOp>
+           </NestedLoops>
+          </RelOp>
+         </StreamAggregate>
+        </RelOp>
+       </ComputeScalar>
+      </RelOp>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+ </BatchSequence>
+</ShowPlanXML>

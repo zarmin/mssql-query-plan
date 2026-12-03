@@ -1,0 +1,14 @@
+- use the  attached project: html-query-plan
+
+- i want to make it hosted on github pages
+- only clientside comm
+- for very complex query plans:
+  - it must support zooming
+  - maybe use coloring to mark expensive plans
+  - able to enable a small embedded info box into each step which displays imporant parts (maybe not statis, amybe seek predicates more important)
+- at the bottom it might give some aggreg stats about the used
+- please get / generate some query plan XMLs (currenti dont have any), even spinning up an mssql in docker and generate some), put them into example folder
+- write a readme too and some example queries and screenshots
+- tell what is it based on
+- no need for fnacy design
+- tell the user it is local and nothing uploaded

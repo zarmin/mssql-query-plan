@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4325.4">
+ <BatchSequence>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT p.Name, ol.OrderId, ol.Quantity, ol.UnitPrice&#10;FROM dbo.Products AS p&#10;JOIN dbo.OrderLines AS ol ON ol.ProductId = p.ProductId&#10;WHERE p.Name = N'Product 00042'&#10;  AND ol.Quantity &gt;= 3&#10;OPTION (MAXDOP 1)" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x0900518EC37CC62D943BFD85A550FF99673E0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="5.17935" StatementEstRows="157.573" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0xD34AF7C73C68463C" QueryPlanHash="0x375FF3DF1B2BD48D" CardinalityEstimationModelVersion="160" BatchModeOnRowStoreUsed="true">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="0" MemoryGrant="1056" NonParallelPlanReason="MaxDOPSetToOne" CachedPlanSize="56" CompileTime="21" CompileCPU="19" CompileMemory="448">
+      <MissingIndexes>
+       <MissingIndexGroup Impact="78.5519">
+        <MissingIndex Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]">
+         <ColumnGroup Usage="INEQUALITY">
+          <Column Name="[Quantity]" ColumnId="4"/>
+         </ColumnGroup>
+         <ColumnGroup Usage="INCLUDE">
+          <Column Name="[OrderId]" ColumnId="2"/>
+          <Column Name="[ProductId]" ColumnId="3"/>
+          <Column Name="[UnitPrice]" ColumnId="5"/>
+         </ColumnGroup>
+        </MissingIndex>
+       </MissingIndexGroup>
+       <MissingIndexGroup Impact="99.2518">
+        <MissingIndex Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]">
+         <ColumnGroup Usage="EQUALITY">
+          <Column Name="[ProductId]" ColumnId="3"/>
+         </ColumnGroup>
+         <ColumnGroup Usage="INEQUALITY">
+          <Column Name="[Quantity]" ColumnId="4"/>
+         </ColumnGroup>
+         <ColumnGroup Usage="INCLUDE">
+          <Column Name="[OrderId]" ColumnId="2"/>
+          <Column Name="[UnitPrice]" ColumnId="5"/>
+         </ColumnGroup>
+        </MissingIndex>
+       </MissingIndexGroup>
+      </MissingIndexes>
+      <MemoryGrantInfo SerialRequiredMemory="1024" SerialDesiredMemory="1056" RequiredMemory="1024" DesiredMemory="1056" RequestedMemory="1056" GrantWaitTime="0" MaxQueryMemory="2060832" GrantedMemory="1056" MaxUsedMemory="272" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="1" MaxCompileMemory="8589128"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.13" ModificationCount="0" SamplingPercent="100" Statistics="[IX_Products_CategoryId]" Table="[Products]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.13" ModificationCount="0" SamplingPercent="100" Statistics="[PK_Products]" Table="[Products]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:15.52" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:09:30.68" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_398D8EEE]" Table="[Products]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:16.12" ModificationCount="0" SamplingPercent="100" Statistics="[IX_OrderLines_OrderId]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:59.97" ModificationCount="0" SamplingPercent="21.4824" Statistics="[_WA_Sys_00000004_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <QueryTimeStats ElapsedTime="50" CpuTime="50"/>
+      <RelOp NodeId="0" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="157.573" EstimateIO="0" EstimateCPU="0.00915081" AvgRowSize="54" EstimatedTotalSubtreeCost="5.17935" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+       <OutputList>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="Name"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+       </OutputList>
+       <MemoryFractions Input="1" Output="1"/>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="885" Batches="6" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+       </RunTimeInformation>
+       <Hash BitmapCreator="1">
+        <DefinedValues>
+         <DefinedValue>
+          <ColumnReference Column="Opt_Bitmap1002"/>
+         </DefinedValue>
+        </DefinedValues>
+        <HashKeysBuild>
+         <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+        </HashKeysBuild>
+        <HashKeysProbe>
+         <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+        </HashKeysProbe>
+        <RelOp NodeId="1" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="1" EstimatedRowsRead="5000" EstimateIO="0.0268287" EstimateCPU="0.005657" AvgRowSize="41" EstimatedTotalSubtreeCost="0.0324857" TableCardinality="5000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+         <OutputList>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="Name"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="1" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="35" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="5000" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+         </RunTimeInformation>
+         <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="ProductId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="Name"/>
+           </DefinedValue>
+          </DefinedValues>
+          <Object Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Index="[IX_Products_CategoryId]" Alias="[p]" IndexKind="NonClustered" Storage="RowStore"/>
+          <Predicate>
+           <ScalarOperator ScalarString="[QpDemo].[dbo].[Products].[Name] as [p].[Name]=N'Product 00042'">
+            <Compare CompareOp="EQ">
+             <ScalarOperator>
+              <Identifier>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[Products]" Alias="[p]" Column="Name"/>
+              </Identifier>
+             </ScalarOperator>
+             <ScalarOperator>
+              <Const ConstValue="N'Product 00042'"/>
+             </ScalarOperator>
+            </Compare>
+           </ScalarOperator>
+          </Predicate>
+         </IndexScan>
+        </RelOp>
+        <RelOp NodeId="3" PhysicalOp="Index Scan" LogicalOp="Index Scan" EstimateRows="78.7706" EstimatedRowsRead="1.05e+06" EstimateIO="3.4772" EstimateCPU="1.15411" AvgRowSize="28" EstimatedTotalSubtreeCost="4.63131" TableCardinality="1.05e+06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+         <OutputList>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="885" Batches="6" ActualElapsedms="49" ActualCPUms="49" ActualScans="1" ActualLogicalReads="4709" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1050000" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"/>
+         </RunTimeInformation>
+         <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+           </DefinedValue>
+          </DefinedValues>
+          <Object Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Index="[IX_OrderLines_OrderId]" Alias="[ol]" IndexKind="NonClustered" Storage="RowStore"/>
+          <Predicate>
+           <ScalarOperator ScalarString="[QpDemo].[dbo].[OrderLines].[Quantity] as [ol].[Quantity]&gt;=(3) AND PROBE([Opt_Bitmap1002],[QpDemo].[dbo].[OrderLines].[ProductId] as [ol].[ProductId])">
+            <Logical Operation="AND">
+             <ScalarOperator>
+              <Compare CompareOp="GE">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Const ConstValue="(3)"/>
+               </ScalarOperator>
+              </Compare>
+             </ScalarOperator>
+             <ScalarOperator>
+              <Intrinsic FunctionName="PROBE">
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Column="Opt_Bitmap1002"/>
+                </Identifier>
+               </ScalarOperator>
+               <ScalarOperator>
+                <Identifier>
+                 <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+                </Identifier>
+               </ScalarOperator>
+              </Intrinsic>
+             </ScalarOperator>
+            </Logical>
+           </ScalarOperator>
+          </Predicate>
+         </IndexScan>
+        </RelOp>
+       </Hash>
+      </RelOp>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+ </BatchSequence>
+</ShowPlanXML>

@@ -1,0 +1,107 @@
+[
+  {
+    "file": "01-index-seek-key-lookup.sqlplan",
+    "sql": "01-index-seek-key-lookup.sql",
+    "title": "Index seek + key lookup",
+    "description": "Nonclustered index seek on CustomerId, key lookup into the clustered index with a residual predicate on OrderDate.",
+    "kind": "actual"
+  },
+  {
+    "file": "02-scan-missing-index.sqlplan",
+    "sql": "02-scan-missing-index.sql",
+    "title": "Clustered index scan with a missing index",
+    "description": "No index on OrderLines.ProductId, so the whole table is scanned and the optimizer suggests an index.",
+    "kind": "actual"
+  },
+  {
+    "file": "03-join-aggregate-top.sqlplan",
+    "sql": "03-join-aggregate-top.sql",
+    "title": "Five table join, aggregate, TOP",
+    "description": "Revenue per customer for one department in 2024. Joins, a hash aggregate and a Top N sort.",
+    "kind": "actual"
+  },
+  {
+    "file": "04-parallel-hash-join.sqlplan",
+    "sql": "04-parallel-hash-join.sql",
+    "title": "Parallel hash joins",
+    "description": "Whole table aggregation with a parallel plan - Gather Streams, an adaptive join and hash joins running in batch mode.",
+    "kind": "actual"
+  },
+  {
+    "file": "05-window-functions.sqlplan",
+    "sql": "05-window-functions.sql",
+    "title": "Window functions",
+    "description": "ROW_NUMBER, LAG and a running total per customer - Segment, Sequence Project and Window Spool operators.",
+    "kind": "actual"
+  },
+  {
+    "file": "06-columnstore-batch-mode.sqlplan",
+    "sql": "06-columnstore-batch-mode.sql",
+    "title": "Columnstore, batch mode",
+    "description": "Aggregation over a clustered columnstore index. The scan, the joins and the aggregate run in batch mode.",
+    "kind": "actual"
+  },
+  {
+    "file": "07-implicit-conversion-warning.sqlplan",
+    "sql": "07-implicit-conversion-warning.sql",
+    "title": "Implicit conversion warning",
+    "description": "A varchar column compared to an int literal. CONVERT_IMPLICIT on the column prevents a seek and raises a plan warning.",
+    "kind": "actual"
+  },
+  {
+    "file": "08-sort-spill.sqlplan",
+    "sql": "08-sort-spill.sql",
+    "title": "Sort spilling to tempdb",
+    "description": "The plan is optimized for a parameter value that matches no rows, but runs with one that matches 200000. The sort memory grant is far too small and it spills to tempdb.",
+    "kind": "actual"
+  },
+  {
+    "file": "09-heap-rid-lookup.sqlplan",
+    "sql": "09-heap-rid-lookup.sql",
+    "title": "Heap with RID lookup",
+    "description": "Payments is a heap. The nonclustered index is used for the seek and the remaining columns come from RID lookups.",
+    "kind": "actual"
+  },
+  {
+    "file": "10-recursive-cte.sqlplan",
+    "sql": "10-recursive-cte.sql",
+    "title": "Recursive CTE",
+    "description": "Walks the category hierarchy with a recursive CTE (Index Spool and Table Spool), then joins products and order lines.",
+    "kind": "actual"
+  },
+  {
+    "file": "11-update-with-join.sqlplan",
+    "sql": "11-update-with-join.sql",
+    "title": "UPDATE with a join",
+    "description": "Data modification plan - recomputes order totals for one country. Runs inside a transaction that is rolled back.",
+    "kind": "actual"
+  },
+  {
+    "file": "12-merge-upsert.sqlplan",
+    "sql": "12-merge-upsert.sql",
+    "title": "MERGE upsert",
+    "description": "MERGE into a summary table from an aggregated source. A wide modification plan with many operators.",
+    "kind": "actual"
+  },
+  {
+    "file": "13-stored-procedure.sqlplan",
+    "sql": "13-stored-procedure.sql",
+    "title": "Stored procedure, several statements",
+    "description": "One EXEC produces a plan per statement inside the procedure (existence check, SELECT INTO a temp table, index build, two reports).",
+    "kind": "actual"
+  },
+  {
+    "file": "14-complex-report.sqlplan",
+    "sql": "14-complex-report.sql",
+    "title": "Complex report (large plan)",
+    "description": "Recursive CTE, a view, window functions, OUTER APPLY, EXISTS / NOT EXISTS and three UNION ALL branches. Good for trying zoom, coloring and the info boxes.",
+    "kind": "actual"
+  },
+  {
+    "file": "15-estimated-delete.sqlplan",
+    "sql": "15-estimated-delete.sql",
+    "title": "Estimated plan (DELETE, not executed)",
+    "description": "Captured with SET SHOWPLAN_XML ON, so the statement is only compiled. No actual row counts or timings in this one.",
+    "kind": "estimated"
+  }
+]

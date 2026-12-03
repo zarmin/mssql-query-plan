@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4325.4">
+ <BatchSequence>
+  <Batch>
+   <Statements>
+    <StmtSimple StatementText="SELECT ol.OrderLineId, ol.OrderId, ol.ProductId, ol.Quantity, ol.UnitPrice&#10;FROM dbo.OrderLines AS ol&#10;WHERE ol.Quantity &gt;= @minQuantity&#10;  AND ol.OrderId &lt;= 60000&#10;ORDER BY ol.UnitPrice DESC, ol.Quantity DESC, ol.OrderLineId&#10;OPTION (OPTIMIZE FOR (@minQuantity = 100), MAXDOP 1)" StatementId="1" StatementCompId="2" StatementType="SELECT" StatementSqlHandle="0x0900FF98DCCF6EE15A7A3DCCBCA1E980F1F20000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="1.04758" StatementEstRows="458.256" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x1BA61E6F60556535" QueryPlanHash="0x68F00F1213D2C7EE" CardinalityEstimationModelVersion="160">
+     <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"/>
+     <QueryPlan DegreeOfParallelism="0" MemoryGrant="1024" NonParallelPlanReason="MaxDOPSetToOne" CachedPlanSize="24" CompileTime="2" CompileCPU="2" CompileMemory="208">
+      <MemoryGrantInfo SerialRequiredMemory="512" SerialDesiredMemory="592" RequiredMemory="512" DesiredMemory="592" RequestedMemory="1024" GrantWaitTime="0" MaxQueryMemory="2060832" GrantedMemory="1024" MaxUsedMemory="1024" LastRequestedMemory="0" IsMemoryGrantFeedbackAdjusted="No: First Execution"/>
+      <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="163532" EstimatedPagesCached="81766" EstimatedAvailableDegreeOfParallelism="1" MaxCompileMemory="8589128"/>
+      <OptimizerStatsUsage>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:15.80" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+       <StatisticsInfo LastUpdate="2026-12-03T09:08:59.97" ModificationCount="0" SamplingPercent="21.4824" Statistics="[_WA_Sys_00000004_3F466844]" Table="[OrderLines]" Schema="[dbo]" Database="[QpDemo]"/>
+      </OptimizerStatsUsage>
+      <WaitStats>
+       <Wait WaitType="IO_COMPLETION" WaitTimeMs="2" WaitCount="104"/>
+      </WaitStats>
+      <QueryTimeStats ElapsedTime="337" CpuTime="335"/>
+      <RelOp NodeId="0" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="458.256" EstimateIO="0.0112613" EstimateCPU="0.00641958" AvgRowSize="32" EstimatedTotalSubtreeCost="1.04758" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+       <OutputList>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderLineId"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+        <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+       </OutputList>
+       <Warnings>
+        <SpillToTempDb SpillLevel="2" SpilledThreadCount="1"/>
+        <SortSpillDetails GrantedMemoryKb="1024" UsedMemoryKb="1024" WritesToTempDb="1260" ReadsFromTempDb="1260"/>
+       </Warnings>
+       <MemoryFractions Input="1" Output="1"/>
+       <RunTimeInformation>
+        <RunTimeCountersPerThread Thread="0" ActualRows="210000" Batches="0" ActualElapsedms="278" ActualCPUms="276" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="1260" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1024" OutputMemoryGrant="640" UsedMemoryGrant="1024" ActualExecutionMode="Row"/>
+       </RunTimeInformation>
+       <Sort Distinct="0">
+        <OrderBy>
+         <OrderByColumn Ascending="0">
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+         </OrderByColumn>
+         <OrderByColumn Ascending="0">
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+         </OrderByColumn>
+         <OrderByColumn Ascending="1">
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderLineId"/>
+         </OrderByColumn>
+        </OrderBy>
+        <RelOp NodeId="1" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="458.256" EstimatedRowsRead="209999" EstimateIO="0.69794" EstimateCPU="0.231156" AvgRowSize="32" EstimatedTotalSubtreeCost="0.929095" TableCardinality="1.05e+06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+         <OutputList>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderLineId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+          <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+         </OutputList>
+         <RunTimeInformation>
+          <RunTimeCountersPerThread Thread="0" ActualRows="210000" Batches="0" ActualElapsedms="35" ActualCPUms="35" ActualScans="1" ActualLogicalReads="944" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="210000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"/>
+         </RunTimeInformation>
+         <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+          <DefinedValues>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderLineId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="ProductId"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+           </DefinedValue>
+           <DefinedValue>
+            <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="UnitPrice"/>
+           </DefinedValue>
+          </DefinedValues>
+          <Object Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Index="[IX_OrderLines_OrderId]" Alias="[ol]" IndexKind="NonClustered" Storage="RowStore"/>
+          <SeekPredicates>
+           <SeekPredicateNew>
+            <SeekKeys>
+             <EndRange ScanType="LE">
+              <RangeColumns>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="OrderId"/>
+              </RangeColumns>
+              <RangeExpressions>
+               <ScalarOperator ScalarString="(60000)">
+                <Const ConstValue="(60000)"/>
+               </ScalarOperator>
+              </RangeExpressions>
+             </EndRange>
+            </SeekKeys>
+           </SeekPredicateNew>
+          </SeekPredicates>
+          <Predicate>
+           <ScalarOperator ScalarString="[QpDemo].[dbo].[OrderLines].[Quantity] as [ol].[Quantity]&gt;=[@minQuantity]">
+            <Compare CompareOp="GE">
+             <ScalarOperator>
+              <Identifier>
+               <ColumnReference Database="[QpDemo]" Schema="[dbo]" Table="[OrderLines]" Alias="[ol]" Column="Quantity"/>
+              </Identifier>
+             </ScalarOperator>
+             <ScalarOperator>
+              <Identifier>
+               <ColumnReference Column="@minQuantity"/>
+              </Identifier>
+             </ScalarOperator>
+            </Compare>
+           </ScalarOperator>
+          </Predicate>
+         </IndexScan>
+        </RelOp>
+       </Sort>
+      </RelOp>
+      <ParameterList>
+       <ColumnReference Column="@minQuantity" ParameterDataType="int" ParameterCompiledValue="(100)" ParameterRuntimeValue="(1)"/>
+      </ParameterList>
+     </QueryPlan>
+    </StmtSimple>
+   </Statements>
+  </Batch>
+ </BatchSequence>
+</ShowPlanXML>
